@@ -32,7 +32,7 @@
   --shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 24px -18px rgba(9,16,32,.45);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
@@ -82,7 +82,7 @@ body{
 }
 .chip b{color:#fff;font-weight:800}
 
-/* ---------- tabs ---------- */
+/* ---------- 도시 바로가기 ---------- */
 .tabs{
   position:sticky;top:0;z-index:30;
   background:rgba(244,246,251,.94);
@@ -99,25 +99,24 @@ body{
   padding:4px;
 }
 .tab{
-  flex:1;appearance:none;border:0;background:transparent;
-  font-family:inherit;font-size:15px;font-weight:800;color:#5b6880;
+  flex:1;
+  font-size:15px;font-weight:800;color:#5b6880;
   min-height:44px;border-radius:11px;
   display:flex;align-items:center;justify-content:center;gap:6px;
-  cursor:pointer;transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+  text-decoration:none;
   letter-spacing:-.01em;
 }
 .tab span{font-size:12px;font-weight:700;color:#8d98ad}
-.tab[aria-selected="true"]{
+.tab[aria-current="true"]{
   background:#fff;color:var(--accent);
   box-shadow:0 1px 2px rgba(16,24,40,.08), 0 6px 14px -10px rgba(16,24,40,.4);
 }
-.tab[aria-selected="true"] span{color:var(--accent-2)}
+.tab[aria-current="true"] span{color:var(--accent-2)}
 .tab:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
 
 /* ---------- section ---------- */
 main{padding-top:4px}
-.panel[hidden]{display:none}
-.panel{scroll-margin-top:66px}
+.panel{scroll-margin-top:70px}
 .sec-head{
   display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
   padding:18px 2px 10px;
@@ -128,6 +127,9 @@ main{padding-top:4px}
 }
 .sec-head h2 .cn-h{font-size:13px;color:var(--mute);font-weight:700;letter-spacing:0}
 .sec-head p{margin:0;font-size:12px;color:var(--mute);font-weight:600;text-align:right}
+#shanghai .sec-head{padding-top:22px}
+#kunming .sec-head{padding-top:30px}
+#kunming{border-top:1px solid #dde3ee;margin-top:8px;padding-top:4px}
 
 /* ---------- card ---------- */
 .cards{display:flex;flex-direction:column;gap:10px}
@@ -188,7 +190,10 @@ main{padding-top:4px}
   color:#fff;
   box-shadow:0 10px 18px -14px rgba(28,60,116,.95), inset 0 1px 0 rgba(255,255,255,.16);
 }
-.btn-copy{
+/* 복사 버튼은 JS가 있을 때만 보인다 (없으면 중국어 이름을 길게 눌러 복사) */
+.btn-copy{display:none}
+html.js .btn-copy{
+  display:inline-flex;
   background:#fff;color:var(--accent);
   border:1.5px solid #d3dcec;
 }
@@ -232,9 +237,12 @@ main{padding-top:4px}
   .btn{font-size:14px;flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
 }
+
 </style>
+<script>document.documentElement.className += " js";</script>
 </head>
 <body>
 
@@ -250,43 +258,63 @@ main{padding-top:4px}
   </div>
 </header>
 
-<nav class="tabs" aria-label="도시 선택">
-  <div class="tabs-in" role="tablist">
-    <button class="tab" id="tab-shanghai" role="tab" data-city="shanghai" aria-selected="true" aria-controls="panel-shanghai">상하이 <span>上海</span></button>
-    <button class="tab" id="tab-kunming" role="tab" data-city="kunming" aria-selected="false" aria-controls="panel-kunming">쿤밍 <span>昆明</span></button>
+<nav class="tabs" aria-label="도시 바로가기">
+  <div class="tabs-in">
+    <a class="tab" href="#shanghai" aria-current="true">상하이 <span>上海</span></a>
+    <a class="tab" href="#kunming">쿤밍 <span>昆明</span></a>
   </div>
 </nav>
 
 <main class="wrap" id="main">
-  <noscript><p style="padding:16px 2px;font-size:14px">이 페이지는 자바스크립트가 켜져 있어야 목록이 보입니다.</p></noscript>
-  <section class="panel" id="panel-shanghai" role="tabpanel" aria-labelledby="tab-shanghai">
-    <div class="sec-head">
-      <h2>상하이 <span class="cn-h">上海</span></h2>
-      <p>12.13(일) – 12.17(목)<br>4박 5일</p>
-    </div>
-    <div class="cards" id="cards-shanghai"></div>
-  </section>
-  <section class="panel" id="panel-kunming" role="tabpanel" aria-labelledby="tab-kunming" hidden>
-    <div class="sec-head">
-      <h2>쿤밍 <span class="cn-h">昆明</span></h2>
-      <p>12.17(목) – 12.21(월)<br>4박 5일</p>
-    </div>
-    <div class="cards" id="cards-kunming"></div>
-  </section>
+  <section class="panel" id="shanghai" aria-labelledby="h-shanghai">
+  <div class="sec-head">
+    <h2 id="h-shanghai">상하이 <span class="cn-h">上海</span></h2>
+    <p>12.13(일) – 12.17(목)<br>4박 5일</p>
+  </div>
+  <div class="cards">
+        <article class="card"><div class="card-top"><span class="badge b-stay">숙소</span><span class="card-meta">12/13~17 · 4박</span></div><h3 class="ko">진장 메트로폴로 호텔 클래식 상하이</h3><p class="cn">上海外滩锦江都城新城饭店</p><p class="alias">江西中路 180号</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E4%B8%8A%E6%B5%B7%E5%A4%96%E6%BB%A9%E9%94%A6%E6%B1%9F%E9%83%BD%E5%9F%8E%E6%96%B0%E5%9F%8E%E9%A5%AD%E5%BA%97&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="上海外滩锦江都城新城饭店" data-ko="진장 메트로폴로 호텔 클래식 상하이">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-day">1일차</span><span class="card-meta">KE891 20:25 도착</span></div><h3 class="ko">상하이 푸동국제공항 T1</h3><p class="cn">上海浦东国际机场T1航站楼</p><p class="alias">浦東国際空港 第1ターミナル</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E4%B8%8A%E6%B5%B7%E6%B5%A6%E4%B8%9C%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BAT1%E8%88%AA%E7%AB%99%E6%A5%BC&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="上海浦东国际机场T1航站楼" data-ko="상하이 푸동국제공항 T1">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-day">1일차</span><span></span></div><h3 class="ko">외탄 (와이탄)</h3><p class="cn">外滩</p><p class="alias">황푸강변 야경</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E5%A4%96%E6%BB%A9&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="外滩" data-ko="외탄 (와이탄)">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-day">1·4일차</span><span></span></div><h3 class="ko">난징동루 보행가</h3><p class="cn">南京东路步行街</p><p class="alias">숙소에서 도보 5~8분</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%BA%AC%E4%B8%9C%E8%B7%AF%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="南京东路步行街" data-ko="난징동루 보행가">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-day">2일차</span><span></span></div><h3 class="ko">타이캉루 텐즈팡</h3><p class="cn">田子坊</p><p class="alias">泰康路 210弄</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E7%94%B0%E5%AD%90%E5%9D%8A&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="田子坊" data-ko="타이캉루 텐즈팡">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-day">2일차</span><span></span></div><h3 class="ko">예원 (위위안)</h3><p class="cn">豫园</p><p class="alias">豫園商城</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E8%B1%AB%E5%9B%AD&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="豫园" data-ko="예원 (위위안)">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-day">2일차</span><span></span></div><h3 class="ko">남상만두 예원점</h3><p class="cn">南翔馒头店 豫园店</p><p class="alias">예원 안 · 샤오롱바오</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E7%BF%94%E9%A6%92%E5%A4%B4%E5%BA%97%20%E8%B1%AB%E5%9B%AD%E5%BA%97&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="南翔馒头店 豫园店" data-ko="남상만두 예원점">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-day">3일차</span><span></span></div><h3 class="ko">우캉루 (프랑스 조계지)</h3><p class="cn">武康路</p><p class="alias">原法租界 · 우캉빌딩</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E6%AD%A6%E5%BA%B7%E8%B7%AF&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="武康路" data-ko="우캉루 (프랑스 조계지)">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-day">3일차</span><span></span></div><h3 class="ko">안푸루 (프랑스 조계지)</h3><p class="cn">安福路</p><p class="alias">原法租界 · 카페 거리</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E5%AE%89%E7%A6%8F%E8%B7%AF&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="安福路" data-ko="안푸루 (프랑스 조계지)">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-day">3일차</span><span></span></div><h3 class="ko">십육포 유람선 선착장</h3><p class="cn">十六铺码头</p><p class="alias">황푸강 유람선</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E5%8D%81%E5%85%AD%E9%93%BA%E7%A0%81%E5%A4%B4&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="十六铺码头" data-ko="십육포 유람선 선착장">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-day">4일차</span><span></span></div><h3 class="ko">주가각 수향마을</h3><p class="cn">朱家角古镇</p><p class="alias">상하이 서쪽 수향</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E6%9C%B1%E5%AE%B6%E8%A7%92%E5%8F%A4%E9%95%87&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="朱家角古镇" data-ko="주가각 수향마을">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-day">5일차</span><span class="card-meta">MU5806 15:05 출발</span></div><h3 class="ko">상하이 홍차오국제공항 T2</h3><p class="cn">上海虹桥国际机场T2航站楼</p><p class="alias">虹橋国際空港 第2ターミナル</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E4%B8%8A%E6%B5%B7%E8%99%B9%E6%A1%A5%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BAT2%E8%88%AA%E7%AB%99%E6%A5%BC&amp;city=%E4%B8%8A%E6%B5%B7&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="上海虹桥国际机场T2航站楼" data-ko="상하이 홍차오국제공항 T2">📋 중국어 복사</button></div></article>
+  </div>
+</section>
+
+  <section class="panel" id="kunming" aria-labelledby="h-kunming">
+  <div class="sec-head">
+    <h2 id="h-kunming">쿤밍 <span class="cn-h">昆明</span></h2>
+    <p>12.17(목) – 12.21(월)<br>4박 5일</p>
+  </div>
+  <div class="cards">
+        <article class="card"><div class="card-top"><span class="badge b-stay">숙소</span><span class="card-meta">12/17~21 · 4박</span></div><h3 class="ko">햄튼 바이 힐튼 쿤밍 난핑</h3><p class="cn">昆明南屏步行街希尔顿欢朋酒店</p><p class="alias">五华区 青年路 428号</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E6%98%86%E6%98%8E%E5%8D%97%E5%B1%8F%E6%AD%A5%E8%A1%8C%E8%A1%97%E5%B8%8C%E5%B0%94%E9%A1%BF%E6%AC%A2%E6%9C%8B%E9%85%92%E5%BA%97&amp;city=%E6%98%86%E6%98%8E&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="昆明南屏步行街希尔顿欢朋酒店" data-ko="햄튼 바이 힐튼 쿤밍 난핑">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-air">공항</span><span class="card-meta">MU5806 18:40 도착</span></div><h3 class="ko">쿤밍 창수이 국제공항</h3><p class="cn">昆明长水国际机场</p><p class="alias">长水机场 · 시내 30km</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E6%98%86%E6%98%8E%E9%95%BF%E6%B0%B4%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&amp;city=%E6%98%86%E6%98%8E&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="昆明长水国际机场" data-ko="쿤밍 창수이 국제공항">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-station">기차역</span><span></span></div><h3 class="ko">쿤밍역</h3><p class="cn">昆明站</p><p class="alias">숙소에서 약 2.7km</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E6%98%86%E6%98%8E%E7%AB%99&amp;city=%E6%98%86%E6%98%8E&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="昆明站" data-ko="쿤밍역">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-night">야시장</span><span class="card-meta">15~22시경</span></div><h3 class="ko">난창제샹 야시장</h3><p class="cn">南强步行街</p><p class="alias">南强集市 · 南强街巷</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E5%BC%BA%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;city=%E6%98%86%E6%98%8E&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="南强步行街" data-ko="난창제샹 야시장">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-city">시내</span><span></span></div><h3 class="ko">난핑 보행가</h3><p class="cn">南屏步行街</p><p class="alias">숙소에서 약 500m</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E5%B1%8F%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;city=%E6%98%86%E6%98%8E&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="南屏步行街" data-ko="난핑 보행가">📋 중국어 복사</button></div></article>
+        <article class="card"><div class="card-top"><span class="badge b-city">시내</span><span></span></div><h3 class="ko">진마비지방</h3><p class="cn">金马碧鸡坊</p><p class="alias">쿤밍 상징 패루</p><div class="actions"><a class="btn btn-map" href="https://uri.amap.com/search?keyword=%E9%87%91%E9%A9%AC%E7%A2%A7%E9%B8%A1%E5%9D%8A&amp;city=%E6%98%86%E6%98%8E&amp;src=mypage&amp;callnative=1" rel="noopener">🗺️ 고덕지도 열기</a><button class="btn btn-copy" type="button" data-cn="金马碧鸡坊" data-ko="진마비지방">📋 중국어 복사</button></div></article>
+  </div>
+</section>
 
   <section class="tips">
     <h3>현지에서 이렇게 쓰세요</h3>
     <ul>
       <li><b>🗺️ 고덕지도 열기</b>를 누르면 앱이 있으면 앱으로, 없으면 모바일 지도로 열립니다.</li>
-      <li>앱이 안 열리면 <b>📋 중국어 복사</b>를 누른 뒤 고덕지도 검색창을 길게 눌러 붙여넣으세요.</li>
+      <li>앱이 안 열리면 카드의 <b>중국어 이름을 길게 눌러</b> 복사한 뒤, 고덕지도 검색창을 길게 눌러 붙여넣으세요. (지원되는 브라우저에서는 <b>📋 중국어 복사</b> 버튼 한 번으로 복사됩니다.)</li>
       <li>택시·기사님께는 카드의 <b>중국어 이름과 주소</b>를 화면으로 그대로 보여주면 됩니다.</li>
-      <li>중국어 이름을 <b>길게 누르면</b> 통째로 선택돼 직접 복사할 수도 있습니다.</li>
+      <li>위쪽 <b>상하이 / 쿤밍</b> 버튼을 누르면 해당 도시 목록으로 이동합니다.</li>
       <li>홈 화면에 추가: Chrome 오른쪽 위 <b>⋮ → 홈 화면에 추가</b>.</li>
       <li>인터넷이 끊겨도 저장해 둔 파일로 <b>이름 복사</b>는 그대로 됩니다.</li>
     </ul>
   </section>
 
-  <p class="foot"><span>상하이 · 쿤밍 여행용 개인 페이지</span><br><span>지도 검색: 高德地图 (Amap)</span></p>
+  <p class="foot"><span>상하이 · 쿤밍 여행용 개인 페이지</span><br><span>18개 장소 · 지도 검색: 高德地图 (Amap)</span></p>
 </main>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -295,122 +323,11 @@ main{padding-top:4px}
 (function () {
   "use strict";
 
-  var CITIES = {
-    shanghai: {
-      ko: "상하이",
-      cn: "上海",
-      places: [
-        { badge: "숙소", type: "stay", ko: "진장 메트로폴로 호텔 클래식 상하이", cn: "上海外滩锦江都城新城饭店", alias: "江西中路 180号", meta: "12/13~17 · 4박" },
-        { badge: "1일차", type: "day", ko: "상하이 푸동국제공항 T1", cn: "上海浦东国际机场T1航站楼", alias: "浦東国際空港 第1ターミナル", meta: "KE891 20:25 도착" },
-        { badge: "1일차", type: "day", ko: "외탄 (와이탄)", cn: "外滩", alias: "황푸강변 야경", meta: "" },
-        { badge: "1·4일차", type: "day", ko: "난징동루 보행가", cn: "南京东路步行街", alias: "숙소에서 도보 5~8분", meta: "" },
-        { badge: "2일차", type: "day", ko: "타이캉루 텐즈팡", cn: "田子坊", alias: "泰康路 210弄", meta: "" },
-        { badge: "2일차", type: "day", ko: "예원 (위위안)", cn: "豫园", alias: "豫園商城", meta: "" },
-        { badge: "2일차", type: "day", ko: "남상만두 예원점", cn: "南翔馒头店 豫园店", alias: "예원 안 · 샤오롱바오", meta: "" },
-        { badge: "3일차", type: "day", ko: "우캉루 (프랑스 조계지)", cn: "武康路", alias: "原法租界 · 우캉빌딩", meta: "" },
-        { badge: "3일차", type: "day", ko: "안푸루 (프랑스 조계지)", cn: "安福路", alias: "原法租界 · 카페 거리", meta: "" },
-        { badge: "3일차", type: "day", ko: "십육포 유람선 선착장", cn: "十六铺码头", alias: "황푸강 유람선", meta: "" },
-        { badge: "4일차", type: "day", ko: "주가각 수향마을", cn: "朱家角古镇", alias: "상하이 서쪽 수향", meta: "" },
-        { badge: "5일차", type: "day", ko: "상하이 홍차오국제공항 T2", cn: "上海虹桥国际机场T2航站楼", alias: "虹橋国際空港 第2ターミナル", meta: "MU5806 15:05 출발" }
-      ]
-    },
-    kunming: {
-      ko: "쿤밍",
-      cn: "昆明",
-      places: [
-        { badge: "숙소", type: "stay", ko: "햄튼 바이 힐튼 쿤밍 난핑", cn: "昆明南屏步行街希尔顿欢朋酒店", alias: "五华区 青年路 428号", meta: "12/17~21 · 4박" },
-        { badge: "공항", type: "air", ko: "쿤밍 창수이 국제공항", cn: "昆明长水国际机场", alias: "长水机场 · 시내 30km", meta: "MU5806 18:40 도착" },
-        { badge: "기차역", type: "station", ko: "쿤밍역", cn: "昆明站", alias: "숙소에서 약 2.7km", meta: "" },
-        { badge: "야시장", type: "night", ko: "난창제샹 야시장", cn: "南强步行街", alias: "南强集市 · 南强街巷", meta: "15~22시경" },
-        { badge: "시내", type: "city", ko: "난핑 보행가", cn: "南屏步行街", alias: "숙소에서 약 500m", meta: "" },
-        { badge: "시내", type: "city", ko: "진마비지방", cn: "金马碧鸡坊", alias: "쿤밍 상징 패루", meta: "" }
-      ]
-    }
-  };
-
-  function amapUrl(cn, city) {
-    return "https://uri.amap.com/search?keyword=" + encodeURIComponent(cn) +
-      "&city=" + encodeURIComponent(city) + "&src=mypage&callnative=1";
-  }
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
-  function cardHtml(city, p) {
-    var meta = p.meta ? '<span class="card-meta">' + esc(p.meta) + "</span>" : "<span></span>";
-    var alias = p.alias ? '<p class="alias">' + esc(p.alias) + "</p>" : "";
-    return '<article class="card">' +
-      '<div class="card-top">' +
-        '<span class="badge b-' + p.type + '">' + esc(p.badge) + "</span>" + meta +
-      "</div>" +
-      '<h3 class="ko">' + esc(p.ko) + "</h3>" +
-      '<p class="cn">' + esc(p.cn) + "</p>" + alias +
-      '<div class="actions">' +
-        '<a class="btn btn-map" href="' + amapUrl(p.cn, city.cn) + '" rel="noopener">🗺️ 고덕지도 열기</a>' +
-        '<button class="btn btn-copy" type="button" data-cn="' + esc(p.cn) + '" data-ko="' + esc(p.ko) + '">📋 중국어 복사</button>' +
-      "</div>" +
-    "</article>";
-  }
-
-  Object.keys(CITIES).forEach(function (key) {
-    var city = CITIES[key];
-    var host = document.getElementById("cards-" + key);
-    if (host) host.innerHTML = city.places.map(function (p) { return cardHtml(city, p); }).join("");
-  });
-
-  /* ---------- tabs ---------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-
-  function select(city, options) {
-    options = options || {};
-    var shown = null;
-    tabs.forEach(function (t) {
-      var on = t.getAttribute("data-city") === city;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      var panel = document.getElementById("panel-" + t.getAttribute("data-city"));
-      if (panel) { panel.hidden = !on; if (on) shown = panel; }
-    });
-    if (options.save) { try { localStorage.setItem("china-trip-city", city); } catch (e) {} }
-    if (options.scroll && shown) {
-      setTimeout(function () {
-        try { shown.scrollIntoView({ behavior: "smooth", block: "start" }); }
-        catch (e) { shown.scrollIntoView(); }
-      }, 0);
-    }
-  }
-
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () {
-      var city = t.getAttribute("data-city");
-      if (t.getAttribute("aria-selected") === "true") {
-        select(city, { scroll: true });
-      } else {
-        select(city, { save: true, scroll: true });
-      }
-    });
-    t.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        e.preventDefault();
-        var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-        next.focus();
-        select(next.getAttribute("data-city"), { save: true, scroll: true });
-      }
-    });
-  });
-
-  var saved = null;
-  try { saved = localStorage.getItem("china-trip-city"); } catch (e) {}
-  select(saved && CITIES[saved] ? saved : "shanghai", {});
-
-  /* ---------- copy ---------- */
   var toast = document.getElementById("toast");
   var toastTimer = null;
 
   function showToast(msg) {
+    if (!toast) return;
     toast.textContent = msg;
     toast.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
@@ -432,33 +349,72 @@ main{padding-top:4px}
     return ok;
   }
 
-  function done(text, ko) {
+  function markCopied(text) {
+    var btns = document.querySelectorAll(".btn-copy");
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute("data-cn") === text) {
+        var btn = btns[i];
+        if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.innerHTML);
+        btn.innerHTML = "✅ 복사됨";
+        setTimeout(function (b) {
+          return function () { b.innerHTML = b.getAttribute("data-label"); };
+        }(btn), 1400);
+      }
+    }
+  }
+
+  function done(text) {
     showToast("복사됨: " + text);
     if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
-    var btn = document.querySelector('.btn-copy[data-cn="' + text.replace(/"/g, '\\"') + '"]');
-    if (btn) {
-      var old = btn.getAttribute("data-label") || btn.innerHTML;
-      btn.setAttribute("data-label", old);
-      btn.innerHTML = "✅ 복사됨";
-      setTimeout(function () { btn.innerHTML = btn.getAttribute("data-label"); }, 1400);
+    markCopied(text);
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(text); }, function () {
+        if (legacyCopy(text)) done(text);
+        else showToast("복사 실패 — 중국어 이름을 길게 눌러 주세요");
+      });
+    } else if (legacyCopy(text)) {
+      done(text);
+    } else {
+      showToast("복사 실패 — 중국어 이름을 길게 눌러 주세요");
     }
   }
 
   document.addEventListener("click", function (e) {
-    var btn = e.target.closest ? e.target.closest(".btn-copy") : null;
-    if (!btn) return;
-    var text = btn.getAttribute("data-cn");
-    var ko = btn.getAttribute("data-ko");
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done(text, ko); }, function () {
-        if (legacyCopy(text)) done(text, ko);
-        else showToast("복사 실패 — 중국어 이름을 길게 눌러 주세요");
-      });
-    } else {
-      if (legacyCopy(text)) done(text, ko);
-      else showToast("복사 실패 — 중국어 이름을 길게 눌러 주세요");
-    }
+    var el = e.target;
+    while (el && el !== document && !(el.className && String(el.className).indexOf("btn-copy") !== -1)) el = el.parentNode;
+    if (!el || el === document) return;
+    var text = el.getAttribute("data-cn");
+    if (text) copy(text);
   });
+
+  /* 상단 도시 링크: 현재 보고 있는 도시 표시 */
+  var tabs = document.querySelectorAll(".tabs .tab");
+  function setCurrent(id) {
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("href") === "#" + id;
+      if (on) tabs[i].setAttribute("aria-current", "true");
+      else tabs[i].removeAttribute("aria-current");
+    }
+  }
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", function () {
+      setCurrent(this.getAttribute("href").slice(1));
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var secs = document.querySelectorAll("main section.panel");
+    var io = new IntersectionObserver(function (entries) {
+      var best = null;
+      for (var k = 0; k < entries.length; k++) {
+        if (entries[k].isIntersecting && (!best || entries[k].intersectionRatio > best.intersectionRatio)) best = entries[k];
+      }
+      if (best) setCurrent(best.target.id);
+    }, { rootMargin: "-70px 0px -55% 0px", threshold: [0, 0.25, 0.5] });
+    for (var j = 0; j < secs.length; j++) io.observe(secs[j]);
+  }
 })();
 </script>
 </body>
