@@ -25,7 +25,10 @@
 <meta name="twitter:description" content="비전공자·직장인 자격증 단기 합격 & 11종 무료 자료 나눔.">
 <meta name="twitter:image" content="https://disiz4u82.github.io/og-image.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3a75'/%3E%3Cstop offset='1' stop-color='%230b1220'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Apple SD Gothic Neo,Pretendard,sans-serif' font-size='34' font-weight='800' fill='%23fff' text-anchor='middle'%3E%EB%82%98%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
@@ -116,22 +119,19 @@ body::after{
   padding:4px 6px 18px;
 }
 .avatar{
-  width:82px;height:82px;
-  margin:0 auto 14px;
+  display:block;
+  width:96px;height:96px;
+  margin:0 auto 16px;
   border-radius:50%;
-  display:grid;place-items:center;
-  font-size:38px;line-height:1;
-  background:linear-gradient(160deg,#24457f 0%,#132544 58%,#0d1a31 100%);
-  border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 14px 34px -14px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.18);
-  position:relative;
-}
-.avatar::after{
-  content:"";
-  position:absolute;
-  inset:-7px;
-  border-radius:50%;
-  border:1px solid rgba(201,162,90,.32);
+  object-fit:cover;
+  background:#fbd2a4;
+  border:2px solid rgba(255,246,234,.88);
+  box-shadow:
+    0 0 0 1px rgba(201,162,90,.25),
+    0 18px 40px -16px rgba(0,0,0,.85),
+    0 0 34px -8px rgba(251,208,162,.28);
+  outline:1px solid rgba(201,162,90,.32);
+  outline-offset:6px;
 }
 
 .badges{
@@ -338,7 +338,7 @@ footer .sep{opacity:.45;margin:0 6px}
 <main class="wrap">
 
   <header class="profile">
-    <div class="avatar" aria-hidden="true">🧲</div>
+    <img class="avatar" src="avatar.png" alt="나는 콜렉터 로고" width="96" height="96" decoding="async" fetchpriority="high">
     <div class="badges">
       <span>자격증</span><span class="dot">●</span>
       <span>시설관리</span><span class="dot">●</span>
