@@ -117,6 +117,7 @@ body{
 /* ---------- section ---------- */
 main{padding-top:4px}
 .panel[hidden]{display:none}
+.panel{scroll-margin-top:66px}
 .sec-head{
   display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
   padding:18px 2px 10px;
@@ -285,7 +286,7 @@ main{padding-top:4px}
     </ul>
   </section>
 
-  <p class="foot">상하이 · 쿤밍 여행용 개인 페이지<br>지도 검색: 高德地图 (Amap)</p>
+  <p class="foot"><span>상하이 · 쿤밍 여행용 개인 페이지</span><br><span>지도 검색: 高德地图 (Amap)</span></p>
 </main>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -363,32 +364,47 @@ main{padding-top:4px}
   /* ---------- tabs ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
 
-  function select(city, save) {
+  function select(city, options) {
+    options = options || {};
+    var shown = null;
     tabs.forEach(function (t) {
       var on = t.getAttribute("data-city") === city;
       t.setAttribute("aria-selected", on ? "true" : "false");
       t.tabIndex = on ? 0 : -1;
       var panel = document.getElementById("panel-" + t.getAttribute("data-city"));
-      if (panel) panel.hidden = !on;
+      if (panel) { panel.hidden = !on; if (on) shown = panel; }
     });
-    if (save) { try { localStorage.setItem("china-trip-city", city); } catch (e) {} }
+    if (options.save) { try { localStorage.setItem("china-trip-city", city); } catch (e) {} }
+    if (options.scroll && shown) {
+      setTimeout(function () {
+        try { shown.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        catch (e) { shown.scrollIntoView(); }
+      }, 0);
+    }
   }
 
   tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { select(t.getAttribute("data-city"), true); });
+    t.addEventListener("click", function () {
+      var city = t.getAttribute("data-city");
+      if (t.getAttribute("aria-selected") === "true") {
+        select(city, { scroll: true });
+      } else {
+        select(city, { save: true, scroll: true });
+      }
+    });
     t.addEventListener("keydown", function (e) {
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
         var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
         next.focus();
-        select(next.getAttribute("data-city"), true);
+        select(next.getAttribute("data-city"), { save: true, scroll: true });
       }
     });
   });
 
   var saved = null;
   try { saved = localStorage.getItem("china-trip-city"); } catch (e) {}
-  select(saved && CITIES[saved] ? saved : "shanghai", false);
+  select(saved && CITIES[saved] ? saved : "shanghai", {});
 
   /* ---------- copy ---------- */
   var toast = document.getElementById("toast");
