@@ -354,10 +354,10 @@ html.js .btn-copy{
     for (var i = 0; i < btns.length; i++) {
       if (btns[i].getAttribute("data-cn") === text) {
         var btn = btns[i];
-        if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.innerHTML);
-        btn.innerHTML = "✅ 복사됨";
+        if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+        btn.textContent = "✅ 복사됨";
         setTimeout(function (b) {
-          return function () { b.innerHTML = b.getAttribute("data-label"); };
+          return function () { b.textContent = b.getAttribute("data-label"); };
         }(btn), 1400);
       }
     }
