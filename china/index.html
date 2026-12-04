@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중국 여행 지도 링크 | 상하이 · 쿤밍</title>
+<meta name="description" content="상하이·쿤밍 여행 장소를 누르면 고덕지도(高德地图)로 바로 연결되는 개인용 페이지. 중국어 이름 원터치 복사.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1224">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="중국 여행 지도">
+<link rel="apple-touch-icon" href="https://disiz4u82.github.io/apple-touch-icon.png">
+<style>
+:root{
+  --navy:#0a1224;
+  --navy-2:#101b33;
+  --ink:#111a2b;
+  --soft:#46546d;
+  --mute:#79859b;
+  --line:#e5eaf2;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --accent:#1c3c74;
+  --accent-2:#2a5aa6;
+  --gold:#c9a25a;
+  --gold-soft:#f8f2e7;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 24px -18px rgba(9,16,32,.45);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-tap-highlight-color:transparent;
+  line-height:1.45;
+}
+.wrap{max-width:600px;margin:0 auto;padding:0 14px 34px}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(120% 90% at 88% 0%, rgba(58,102,170,.55) 0%, rgba(10,18,36,0) 62%),
+    linear-gradient(180deg,#0a1224 0%,#0d1830 62%,#101d38 100%);
+  color:#fff;
+  padding:calc(20px + env(safe-area-inset-top)) 0 18px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.hero-in{max-width:600px;margin:0 auto;padding:0 18px}
+.eyebrow{
+  margin:0 0 10px;
+  font-size:12.5px;
+  letter-spacing:.06em;
+  color:var(--gold);
+  font-weight:700;
+}
+.hero h1{
+  margin:0;
+  font-size:24px;
+  line-height:1.25;
+  letter-spacing:-.01em;
+  font-weight:800;
+}
+.hero h1 em{font-style:normal;color:#f0d9ab}
+.lede{margin:8px 0 0;font-size:13.5px;color:#b9c6dc;letter-spacing:-.01em}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:6px 8px;
+  margin-top:14px;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:700;color:#dbe4f4;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;padding:5px 10px;
+}
+.chip b{color:#fff;font-weight:800}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:30;
+  background:rgba(244,246,251,.94);
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);
+  backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:9px 14px;
+}
+.tabs-in{
+  max-width:600px;margin:0 auto;
+  display:flex;gap:8px;
+  background:#e9edf5;
+  border-radius:14px;
+  padding:4px;
+}
+.tab{
+  flex:1;appearance:none;border:0;background:transparent;
+  font-family:inherit;font-size:15px;font-weight:800;color:#5b6880;
+  min-height:44px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  cursor:pointer;transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+  letter-spacing:-.01em;
+}
+.tab span{font-size:12px;font-weight:700;color:#8d98ad}
+.tab[aria-selected="true"]{
+  background:#fff;color:var(--accent);
+  box-shadow:0 1px 2px rgba(16,24,40,.08), 0 6px 14px -10px rgba(16,24,40,.4);
+}
+.tab[aria-selected="true"] span{color:var(--accent-2)}
+.tab:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* ---------- section ---------- */
+main{padding-top:4px}
+.panel[hidden]{display:none}
+.sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  padding:18px 2px 10px;
+}
+.sec-head h2{
+  margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;
+  display:flex;align-items:baseline;gap:7px;
+}
+.sec-head h2 .cn-h{font-size:13px;color:var(--mute);font-weight:700;letter-spacing:0}
+.sec-head p{margin:0;font-size:12px;color:var(--mute);font-weight:600;text-align:right}
+
+/* ---------- card ---------- */
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:var(--shadow);
+}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.badge{
+  display:inline-flex;align-items:center;
+  font-size:11.5px;font-weight:800;letter-spacing:.01em;
+  padding:4px 9px;border-radius:999px;
+  white-space:nowrap;
+}
+.b-stay{background:#f7eeda;color:#8a6520;border:1px solid #ecdcb9}
+.b-day{background:#e7eefb;color:#1b3f74;border:1px solid #d3e0f7}
+.b-air{background:#e6f3f0;color:#0d6459;border:1px solid #cfe9e3}
+.b-station{background:#eef0f6;color:#3d4a63;border:1px solid #dfe4ee}
+.b-night{background:#f3ebf8;color:#6a3b8a;border:1px solid #e7d8f0}
+.b-city{background:#eef6e8;color:#3f6b23;border:1px solid #dcebd0}
+.card-meta{font-size:11.5px;color:var(--mute);font-weight:600;text-align:right;line-height:1.3}
+.ko{
+  margin:0 0 7px;font-size:17px;font-weight:800;letter-spacing:-.02em;
+  line-height:1.32;word-break:keep-all;
+}
+.cn{
+  margin:0;font-size:21px;font-weight:700;color:#1a2233;
+  letter-spacing:.01em;line-height:1.35;
+  font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  background:var(--gold-soft);
+  border-left:3px solid var(--gold);
+  border-radius:8px;
+  padding:7px 10px;
+  -webkit-user-select:all;user-select:all;
+  word-break:keep-all;
+}
+.alias{
+  margin:5px 0 0;font-size:12px;color:var(--soft);font-weight:600;
+  padding-left:2px;letter-spacing:-.01em;
+}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:48px;border-radius:13px;
+  font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;
+  text-decoration:none;cursor:pointer;border:0;
+  flex:1 1 128px;
+  padding:0 10px;
+  transition:transform .12s ease, filter .12s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn-map{
+  flex-grow:1.25;
+  background:linear-gradient(180deg,#2a5aa6 0%,#1c3c74 100%);
+  color:#fff;
+  box-shadow:0 10px 18px -14px rgba(28,60,116,.95), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.btn-copy{
+  background:#fff;color:var(--accent);
+  border:1.5px solid #d3dcec;
+}
+.btn:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* ---------- footer tips ---------- */
+.tips{
+  margin-top:20px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);
+}
+.tips h3{margin:0 0 8px;font-size:13.5px;font-weight:800;color:var(--accent)}
+.tips ul{margin:0;padding-left:17px}
+.tips li{font-size:12.5px;color:var(--soft);margin:0 0 6px;line-height:1.5}
+.tips li:last-child{margin-bottom:0}
+.tips b{color:var(--ink)}
+.foot{
+  margin-top:16px;text-align:center;font-size:11px;color:#9aa4b6;
+  line-height:1.6;
+}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+  transform:translate(-50%,16px);
+  z-index:60;
+  max-width:calc(100vw - 32px);
+  background:rgba(12,20,38,.94);
+  color:#fff;font-size:14px;font-weight:700;
+  padding:12px 18px;border-radius:14px;
+  box-shadow:0 14px 30px -14px rgba(4,10,24,.8);
+  opacity:0;pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+  text-align:center;word-break:break-all;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:359px){
+  .hero h1{font-size:21px}
+  .ko{font-size:16px}
+  .cn{font-size:19px}
+  .btn{font-size:14px;flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">2026. 12. 13 – 12. 22 · 9박 10일</p>
+    <h1>중국 여행 <em>고덕지도</em> 링크</h1>
+    <p class="lede">장소를 누르면 高德地图(고덕지도)가 바로 열립니다</p>
+    <div class="hero-meta">
+      <span class="chip">🇨🇳 <b>상하이</b> 12.13–17</span>
+      <span class="chip">🏔 <b>쿤밍</b> 12.17–21</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="도시 선택">
+  <div class="tabs-in" role="tablist">
+    <button class="tab" id="tab-shanghai" role="tab" data-city="shanghai" aria-selected="true" aria-controls="panel-shanghai">상하이 <span>上海</span></button>
+    <button class="tab" id="tab-kunming" role="tab" data-city="kunming" aria-selected="false" aria-controls="panel-kunming">쿤밍 <span>昆明</span></button>
+  </div>
+</nav>
+
+<main class="wrap" id="main">
+  <noscript><p style="padding:16px 2px;font-size:14px">이 페이지는 자바스크립트가 켜져 있어야 목록이 보입니다.</p></noscript>
+  <section class="panel" id="panel-shanghai" role="tabpanel" aria-labelledby="tab-shanghai">
+    <div class="sec-head">
+      <h2>상하이 <span class="cn-h">上海</span></h2>
+      <p>12.13(일) – 12.17(목)<br>4박 5일</p>
+    </div>
+    <div class="cards" id="cards-shanghai"></div>
+  </section>
+  <section class="panel" id="panel-kunming" role="tabpanel" aria-labelledby="tab-kunming" hidden>
+    <div class="sec-head">
+      <h2>쿤밍 <span class="cn-h">昆明</span></h2>
+      <p>12.17(목) – 12.21(월)<br>4박 5일</p>
+    </div>
+    <div class="cards" id="cards-kunming"></div>
+  </section>
+
+  <section class="tips">
+    <h3>현지에서 이렇게 쓰세요</h3>
+    <ul>
+      <li><b>🗺️ 고덕지도 열기</b>를 누르면 앱이 있으면 앱으로, 없으면 모바일 지도로 열립니다.</li>
+      <li>앱이 안 열리면 <b>📋 중국어 복사</b>를 누른 뒤 고덕지도 검색창을 길게 눌러 붙여넣으세요.</li>
+      <li>택시·기사님께는 카드의 <b>중국어 이름과 주소</b>를 화면으로 그대로 보여주면 됩니다.</li>
+      <li>중국어 이름을 <b>길게 누르면</b> 통째로 선택돼 직접 복사할 수도 있습니다.</li>
+      <li>홈 화면에 추가: Chrome 오른쪽 위 <b>⋮ → 홈 화면에 추가</b>.</li>
+      <li>인터넷이 끊겨도 저장해 둔 파일로 <b>이름 복사</b>는 그대로 됩니다.</li>
+    </ul>
+  </section>
+
+  <p class="foot">상하이 · 쿤밍 여행용 개인 페이지<br>지도 검색: 高德地图 (Amap)</p>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CITIES = {
+    shanghai: {
+      ko: "상하이",
+      cn: "上海",
+      places: [
+        { badge: "숙소", type: "stay", ko: "진장 메트로폴로 호텔 클래식 상하이", cn: "上海外滩锦江都城新城饭店", alias: "江西中路 180号", meta: "12/13~17 · 4박" },
+        { badge: "1일차", type: "day", ko: "상하이 푸동국제공항 T1", cn: "上海浦东国际机场T1航站楼", alias: "浦東国際空港 第1ターミナル", meta: "KE891 20:25 도착" },
+        { badge: "1일차", type: "day", ko: "외탄 (와이탄)", cn: "外滩", alias: "황푸강변 야경", meta: "" },
+        { badge: "1·4일차", type: "day", ko: "난징동루 보행가", cn: "南京东路步行街", alias: "숙소에서 도보 5~8분", meta: "" },
+        { badge: "2일차", type: "day", ko: "타이캉루 텐즈팡", cn: "田子坊", alias: "泰康路 210弄", meta: "" },
+        { badge: "2일차", type: "day", ko: "예원 (위위안)", cn: "豫园", alias: "豫園商城", meta: "" },
+        { badge: "2일차", type: "day", ko: "남상만두 예원점", cn: "南翔馒头店 豫园店", alias: "예원 안 · 샤오롱바오", meta: "" },
+        { badge: "3일차", type: "day", ko: "우캉루 (프랑스 조계지)", cn: "武康路", alias: "原法租界 · 우캉빌딩", meta: "" },
+        { badge: "3일차", type: "day", ko: "안푸루 (프랑스 조계지)", cn: "安福路", alias: "原法租界 · 카페 거리", meta: "" },
+        { badge: "3일차", type: "day", ko: "십육포 유람선 선착장", cn: "十六铺码头", alias: "황푸강 유람선", meta: "" },
+        { badge: "4일차", type: "day", ko: "주가각 수향마을", cn: "朱家角古镇", alias: "상하이 서쪽 수향", meta: "" },
+        { badge: "5일차", type: "day", ko: "상하이 홍차오국제공항 T2", cn: "上海虹桥国际机场T2航站楼", alias: "虹橋国際空港 第2ターミナル", meta: "MU5806 15:05 출발" }
+      ]
+    },
+    kunming: {
+      ko: "쿤밍",
+      cn: "昆明",
+      places: [
+        { badge: "숙소", type: "stay", ko: "햄튼 바이 힐튼 쿤밍 난핑", cn: "昆明南屏步行街希尔顿欢朋酒店", alias: "五华区 青年路 428号", meta: "12/17~21 · 4박" },
+        { badge: "공항", type: "air", ko: "쿤밍 창수이 국제공항", cn: "昆明长水国际机场", alias: "长水机场 · 시내 30km", meta: "MU5806 18:40 도착" },
+        { badge: "기차역", type: "station", ko: "쿤밍역", cn: "昆明站", alias: "숙소에서 약 2.7km", meta: "" },
+        { badge: "야시장", type: "night", ko: "난창제샹 야시장", cn: "南强步行街", alias: "南强集市 · 南强街巷", meta: "15~22시경" },
+        { badge: "시내", type: "city", ko: "난핑 보행가", cn: "南屏步行街", alias: "숙소에서 약 500m", meta: "" },
+        { badge: "시내", type: "city", ko: "진마비지방", cn: "金马碧鸡坊", alias: "쿤밍 상징 패루", meta: "" }
+      ]
+    }
+  };
+
+  function amapUrl(cn, city) {
+    return "https://uri.amap.com/search?keyword=" + encodeURIComponent(cn) +
+      "&city=" + encodeURIComponent(city) + "&src=mypage&callnative=1";
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function cardHtml(city, p) {
+    var meta = p.meta ? '<span class="card-meta">' + esc(p.meta) + "</span>" : "<span></span>";
+    var alias = p.alias ? '<p class="alias">' + esc(p.alias) + "</p>" : "";
+    return '<article class="card">' +
+      '<div class="card-top">' +
+        '<span class="badge b-' + p.type + '">' + esc(p.badge) + "</span>" + meta +
+      "</div>" +
+      '<h3 class="ko">' + esc(p.ko) + "</h3>" +
+      '<p class="cn">' + esc(p.cn) + "</p>" + alias +
+      '<div class="actions">' +
+        '<a class="btn btn-map" href="' + amapUrl(p.cn, city.cn) + '" rel="noopener">🗺️ 고덕지도 열기</a>' +
+        '<button class="btn btn-copy" type="button" data-cn="' + esc(p.cn) + '" data-ko="' + esc(p.ko) + '">📋 중국어 복사</button>' +
+      "</div>" +
+    "</article>";
+  }
+
+  Object.keys(CITIES).forEach(function (key) {
+    var city = CITIES[key];
+    var host = document.getElementById("cards-" + key);
+    if (host) host.innerHTML = city.places.map(function (p) { return cardHtml(city, p); }).join("");
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+
+  function select(city, save) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-city") === city;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById("panel-" + t.getAttribute("data-city"));
+      if (panel) panel.hidden = !on;
+    });
+    if (save) { try { localStorage.setItem("china-trip-city", city); } catch (e) {} }
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(t.getAttribute("data-city"), true); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        select(next.getAttribute("data-city"), true);
+      }
+    });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem("china-trip-city"); } catch (e) {}
+  select(saved && CITIES[saved] ? saved : "shanghai", false);
+
+  /* ---------- copy ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function done(text, ko) {
+    showToast("복사됨: " + text);
+    if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+    var btn = document.querySelector('.btn-copy[data-cn="' + text.replace(/"/g, '\\"') + '"]');
+    if (btn) {
+      var old = btn.getAttribute("data-label") || btn.innerHTML;
+      btn.setAttribute("data-label", old);
+      btn.innerHTML = "✅ 복사됨";
+      setTimeout(function () { btn.innerHTML = btn.getAttribute("data-label"); }, 1400);
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".btn-copy") : null;
+    if (!btn) return;
+    var text = btn.getAttribute("data-cn");
+    var ko = btn.getAttribute("data-ko");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(text, ko); }, function () {
+        if (legacyCopy(text)) done(text, ko);
+        else showToast("복사 실패 — 중국어 이름을 길게 눌러 주세요");
+      });
+    } else {
+      if (legacyCopy(text)) done(text, ko);
+      else showToast("복사 실패 — 중국어 이름을 길게 눌러 주세요");
+    }
+  });
+})();
+</script>
+</body>
+</html>
