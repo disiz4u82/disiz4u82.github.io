@@ -43,7 +43,7 @@ a{color:inherit}
 h1{position:relative;font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(30px,5.2vw,46px);letter-spacing:-.02em;margin:12px 0 10px}
 .hero p{position:relative;margin:0 auto;max-width:520px;color:var(--ink-soft);font-size:15px}
 .stats{position:relative;display:flex;justify-content:center;gap:10px;margin:24px 0 4px;flex-wrap:wrap}
-.stat{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 18px;box-shadow:0 2px 0 rgba(160,130,95,.06)}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 18px;box-shadow:0 2px 0 rgba(160,130,95,.06);white-space:nowrap}
 .stat b{font-family:"Gowun Batang",serif;font-size:19px;color:var(--sage-dark);margin-right:4px}
 .stat span{font-size:13px;color:var(--ink-soft)}
 
@@ -157,9 +157,16 @@ footer b{color:var(--sage-dark)}
   @keyframes pop{from{transform:translate(-50%,-48%) scale(.98);opacity:.5}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
   .sheet .grab{display:none}
 }
-@media (max-device-width:420px){
-  .stats{gap:8px}
-  .stat{padding:8px 13px}
+@media (max-width:520px){
+  .stats{gap:8px;margin-top:18px}
+  .stat{padding:7px 13px}
+  .stat b{font-size:17px}
+  .stat span{font-size:12px}
+  .hero{padding:34px 0 16px}
+  .hero p{font-size:13.5px}
+  #map{height:min(52vh,430px)}
+  .toolbar{margin-top:18px}
+  .citygrid{grid-template-columns:1fr}
 }
 </style>
 </head>
