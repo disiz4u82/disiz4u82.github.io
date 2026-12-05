@@ -34,7 +34,7 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
 /* ---------- hero ---------- */
-.hero{position:relative;padding:54px 0 26px;text-align:center;overflow:hidden}
+.hero{position:relative;padding:44px 0 22px;text-align:center;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:
   radial-gradient(60% 80% at 15% 0%,rgba(200,160,106,.18),transparent 60%),
   radial-gradient(50% 70% at 85% 10%,rgba(95,114,89,.16),transparent 60%);pointer-events:none}
@@ -99,12 +99,12 @@ h1{position:relative;font-family:"Gowun Batang",serif;font-weight:700;font-size:
 .citycard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--gold)}
 .citycard .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .citycard h3{font-family:"Gowun Batang",serif;margin:0;font-size:17px}
-.citycard .en{font-size:11px;letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase}
-.citycard .country{font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+.citycard .en{font-size:10.5px;letter-spacing:.1em;color:#8a7c69;text-transform:uppercase;margin-top:2px}
+.citycard .country{font-size:11.5px;color:#7c7061;margin-top:3px}
 .badge{background:var(--sage);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;flex:0 0 auto}
-.strip{display:flex;gap:8px;margin-top:12px;height:74px;overflow:hidden}
-.strip img{height:74px;width:auto;max-width:40%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(90,70,45,.12))}
-.strip .photo{height:74px;width:auto;max-width:40%;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
+.strip{display:flex;gap:9px;margin-top:12px;height:86px;overflow:hidden;align-items:center}
+.strip img{height:86px;width:auto;max-width:34%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(90,70,45,.12))}
+.strip .photo{height:86px;width:auto;max-width:34%;border-radius:8px;object-fit:cover;border:1px solid var(--line);filter:none}
 .more{align-self:center;font-size:12px;color:var(--ink-soft);margin-left:auto;flex:0 0 auto}
 .emptymsg{text-align:center;color:var(--ink-soft);padding:40px 0;font-size:14px}
 
@@ -128,8 +128,8 @@ h1{position:relative;font-family:"Gowun Batang",serif;font-weight:700;font-size:
 .thumb{height:118px;display:flex;align-items:center;justify-content:center;background:#fffdf8;border-radius:10px;padding:6px}
 .thumb img{max-height:106px;max-width:100%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(90,70,45,.14))}
 .thumb img.bound{border-radius:8px;border:1px solid var(--line);filter:none;max-height:106px}
-.item b{font-size:13.5px;font-weight:700;line-height:1.35}
-.item small{font-size:11px;color:var(--ink-soft)}
+.item b{font-size:13.5px;font-weight:700;line-height:1.35;color:#2b261f}
+.item small{font-size:11px;color:#7c7061;line-height:1.3}
 
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:4000;background:rgba(38,33,27,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:22px}
@@ -293,6 +293,7 @@ document.getElementById('viewSeg').addEventListener('click',e=>{
   state.view=b.dataset.view;
   [...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));
   document.getElementById('mapsec').style.display=state.view==='map'?'':'none';
+  if(state.view==='map'&&map)setTimeout(()=>map.invalidateSize(),60);
   document.getElementById('listTitle').textContent=state.view==='map'?'도시별 컬렉션':'갤러리';
   render();
 });
