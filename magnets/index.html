@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <style>
 :root{
   --cream:#f7ecde; --paper:#fffaf2; --paper2:#fdf4e7;
@@ -72,6 +74,7 @@ h1{position:relative;font-family:"Gowun Batang",serif;font-weight:700;font-size:
 .mapcard{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--paper2)}
 #map{height:min(62vh,560px);width:100%;background:#eae2d4}
 .leaflet-container{font-family:inherit;background:#eae2d4}
+.leaflet-tile-pane{filter:sepia(.14) saturate(.82) brightness(1.04) contrast(.96)}
 .leaflet-control-attribution{font-size:10px;background:rgba(255,250,242,.8)!important}
 .leaflet-control-zoom a{color:var(--ink)!important}
 .mapnote{position:absolute;left:14px;bottom:12px;z-index:500;background:rgba(255,250,242,.92);border:1px solid var(--line);
@@ -84,6 +87,8 @@ h1{position:relative;font-family:"Gowun Batang",serif;font-weight:700;font-size:
 .pin.multi{background:var(--sage)}
 .pin.dim{opacity:.25;filter:grayscale(.6)}
 
+.mk{background:var(--sage-dark);color:#fff;border:3px solid #fdf4e7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:"Gowun Batang",serif;box-shadow:0 6px 16px rgba(60,50,35,.35)}
+.mk small{font-family:"Noto Sans KR";font-weight:500;font-size:9px;opacity:.8;margin-left:2px}
 /* ---------- gallery ---------- */
 .gallery{padding:10px 0 40px}
 .sectionhead{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 14px;gap:12px}
@@ -237,6 +242,7 @@ footer b{color:var(--sage-dark)}
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 const REGIONS=[
   {id:'all',name:'전체'},
@@ -308,28 +314,41 @@ function visibleCities(){
 }
 
 /* ---------- map ---------- */
-let map,markers={};
+let map,markers={},clusterGroup;
 function buildMap(){
-  map=L.map('map',{scrollWheelZoom:true,zoomControl:true,worldCopyJump:true,minZoom:2,maxZoom:9}).setView([26,60],2);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
-    attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:19
+  map=L.map('map',{scrollWheelZoom:true,zoomControl:true,worldCopyJump:true,minZoom:2,maxZoom:10}).setView([24,60],2);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    attribution:'&copy; OpenStreetMap contributors',maxZoom:19
   }).addTo(map);
+  clusterGroup=L.markerClusterGroup({
+    maxClusterRadius:46,showCoverageOnHover:false,spiderfyOnMaxZoom:true,disableClusteringAtZoom:6,
+    iconCreateFunction:function(cl){
+      const n=cl.getChildCount();
+      const size=n<5?36:(n<12?42:48);
+      return L.divIcon({html:`<div class="mk" style="width:${size}px;height:${size}px;font-size:${n<10?14:13}px">${n}</div>`,
+        className:'',iconSize:[size,size]});
+    }
+  });
+  const pts=[];
   DATA.cities.filter(c=>c.lat!=null).forEach(c=>{
     const n=c.count;
     const html=`<div class="pinwrap"><div class="pin${n>1?' multi':''}"><span>${n}</span></div></div>`;
     const icon=L.divIcon({html,className:'',iconSize:[34,34],iconAnchor:[17,34]});
-    const m=L.marker([c.lat,c.lng],{icon,title:c.name}).addTo(map);
+    const m=L.marker([c.lat,c.lng],{icon,title:c.name});
+    m.bindTooltip(c.name,{direction:'top',offset:[0,-30],opacity:.95});
     m.on('click',()=>openSheet(c));
+    clusterGroup.addLayer(m);
     markers[c.id]={m,c};
+    pts.push([c.lat,c.lng]);
   });
+  map.addLayer(clusterGroup);
+  if(pts.length) map.fitBounds(L.latLngBounds(pts),{padding:[36,36],maxZoom:3});
 }
 function updateMap(cities){
+  if(!clusterGroup)return;
   const ids=new Set(cities.map(c=>c.id));
-  Object.entries(markers).forEach(([id,o])=>{
-    const on=ids.has(id);
-    const node=o.m.getElement();
-    if(node){node.style.display=on?'':'none';}
-  });
+  clusterGroup.clearLayers();
+  Object.entries(markers).forEach(([id,o])=>{ if(ids.has(id)) clusterGroup.addLayer(o.m); });
 }
 
 /* ---------- render ---------- */
