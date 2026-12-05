@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>세계 여행 자석 지도 · 나는 콜렉터</title>
+<meta name="description" content="냉장고에 붙은 세계 여행 자석 컬렉션. 지도에서 도시를 눌러 자석을 만나보세요.">
+<meta name="theme-color" content="#f7ecde">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --cream:#f7ecde; --paper:#fffaf2; --paper2:#fdf4e7;
+  --ink:#2f2a23; --ink-soft:#6b6155; --line:#e6d6c1;
+  --sage:#5f7259; --sage-dark:#44523e; --terra:#b0714f; --gold:#c8a06a;
+  --shadow:0 10px 30px rgba(90,70,45,.10), 0 2px 6px rgba(90,70,45,.06);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.55;
+}
+body.locked{overflow:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:54px 0 26px;text-align:center;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 80% at 15% 0%,rgba(200,160,106,.18),transparent 60%),
+  radial-gradient(50% 70% at 85% 10%,rgba(95,114,89,.16),transparent 60%);pointer-events:none}
+.eyebrow{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.18em;color:var(--sage-dark);font-weight:700;text-transform:uppercase}
+.eyebrow i{display:block;width:22px;height:1px;background:var(--sage)}
+h1{position:relative;font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(30px,5.2vw,46px);letter-spacing:-.02em;margin:12px 0 10px}
+.hero p{position:relative;margin:0 auto;max-width:520px;color:var(--ink-soft);font-size:15px}
+.stats{position:relative;display:flex;justify-content:center;gap:10px;margin:24px 0 4px;flex-wrap:wrap}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 18px;box-shadow:0 2px 0 rgba(160,130,95,.06)}
+.stat b{font-family:"Gowun Batang",serif;font-size:19px;color:var(--sage-dark);margin-right:4px}
+.stat span{font-size:13px;color:var(--ink-soft)}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:1200;background:rgba(247,236,222,.92);backdrop-filter:blur(10px);border-top:1px solid rgba(230,214,193,.7);border-bottom:1px solid var(--line);margin-top:26px}
+.toolbar .wrap{display:flex;flex-direction:column;gap:10px;padding-top:12px;padding-bottom:12px}
+.row{display:flex;align-items:center;gap:10px}
+.regions{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.regions::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);
+  padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;transition:.18s;white-space:nowrap}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.countries{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.countries::-webkit-scrollbar{display:none}
+.cchip{flex:0 0 auto;border:1px dashed var(--line);background:transparent;color:var(--ink-soft);
+  padding:5px 11px;border-radius:999px;font-size:12px;cursor:pointer;white-space:nowrap}
+.cchip.on{border:1px solid var(--terra);color:var(--terra);background:rgba(176,113,79,.07)}
+.search{flex:1;min-width:120px;display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 14px}
+.search input{border:0;outline:0;background:transparent;width:100%;font-size:14px;color:var(--ink);font-family:inherit}
+.search svg{flex:0 0 auto;opacity:.45}
+.seg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:999px;font-size:13px;color:var(--ink-soft);cursor:pointer;font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff}
+
+/* ---------- map ---------- */
+.mapsec{padding:22px 0 4px}
+.mapcard{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--paper2)}
+#map{height:min(62vh,560px);width:100%;background:#eae2d4}
+.leaflet-container{font-family:inherit;background:#eae2d4}
+.leaflet-control-attribution{font-size:10px;background:rgba(255,250,242,.8)!important}
+.leaflet-control-zoom a{color:var(--ink)!important}
+.mapnote{position:absolute;left:14px;bottom:12px;z-index:500;background:rgba(255,250,242,.92);border:1px solid var(--line);
+  padding:7px 12px;border-radius:999px;font-size:11.5px;color:var(--ink-soft);box-shadow:0 2px 8px rgba(90,70,45,.08)}
+.pinwrap{background:transparent;border:0}
+.pin{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50% 50% 50% 6px;
+  transform:rotate(-45deg);background:var(--terra);color:#fff;font-weight:700;font-size:13px;
+  box-shadow:0 4px 10px rgba(90,60,40,.35);border:2px solid #fff8ee}
+.pin span{transform:rotate(45deg);font-family:"Gowun Batang",serif}
+.pin.multi{background:var(--sage)}
+.pin.dim{opacity:.25;filter:grayscale(.6)}
+
+/* ---------- gallery ---------- */
+.gallery{padding:10px 0 40px}
+.sectionhead{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 14px;gap:12px}
+.sectionhead h2{font-family:"Gowun Batang",serif;font-size:20px;margin:0}
+.sectionhead .sub{font-size:12.5px;color:var(--ink-soft)}
+.citygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.citycard{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:0 2px 0 rgba(160,130,95,.05);cursor:pointer;transition:.2s;position:relative}
+.citycard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--gold)}
+.citycard .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.citycard h3{font-family:"Gowun Batang",serif;margin:0;font-size:17px}
+.citycard .en{font-size:11px;letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase}
+.citycard .country{font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+.badge{background:var(--sage);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;flex:0 0 auto}
+.strip{display:flex;gap:8px;margin-top:12px;height:74px;overflow:hidden}
+.strip img{height:74px;width:auto;max-width:40%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(90,70,45,.12))}
+.strip .photo{height:74px;width:auto;max-width:40%;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
+.more{align-self:center;font-size:12px;color:var(--ink-soft);margin-left:auto;flex:0 0 auto}
+.emptymsg{text-align:center;color:var(--ink-soft);padding:40px 0;font-size:14px}
+
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:3000;display:none}
+.sheet.open{display:block}
+.sheet .scrim{position:absolute;inset:0;background:rgba(47,42,35,.45);backdrop-filter:blur(2px)}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:26px 26px 0 0;
+  max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 -20px 60px rgba(47,42,35,.25);
+  padding:8px 0 28px;animation:up .28s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .grab{width:44px;height:5px;border-radius:99px;background:#d9c6ae;margin:8px auto 6px}
+.sheet .head{position:sticky;top:0;background:linear-gradient(var(--cream),var(--cream) 80%,rgba(247,236,222,.7));z-index:2;
+  padding:6px 20px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sheet h2{font-family:"Gowun Batang",serif;font-size:22px;margin:0}
+.sheet .meta{font-size:12px;color:var(--ink-soft);margin-top:3px}
+.close{border:1px solid var(--line);background:var(--paper);width:34px;height:34px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer;color:var(--ink);flex:0 0 auto}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:4px 18px 0}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:.18s}
+.item:hover{border-color:var(--gold);transform:translateY(-2px)}
+.thumb{height:118px;display:flex;align-items:center;justify-content:center;background:#fffdf8;border-radius:10px;padding:6px}
+.thumb img{max-height:106px;max-width:100%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(90,70,45,.14))}
+.thumb img.bound{border-radius:8px;border:1px solid var(--line);filter:none;max-height:106px}
+.item b{font-size:13.5px;font-weight:700;line-height:1.35}
+.item small{font-size:11px;color:var(--ink-soft)}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:4000;background:rgba(38,33,27,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:22px}
+.lb.open{display:flex}
+.lb img{max-width:min(92vmin,760px);max-height:74vh;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))}
+.lb .cap{color:#f3e7d6;text-align:center;margin-top:16px}
+.lb .cap b{font-family:"Gowun Batang",serif;display:block;font-size:18px}
+.lb .cap span{font-size:12.5px;opacity:.7}
+.lb .x{position:absolute;top:16px;right:18px;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+
+.about{margin:8px 0 50px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.about p{margin:0;font-size:13px;color:var(--ink-soft);max-width:640px}
+.about a.btn{display:inline-block;background:var(--sage);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;flex:0 0 auto}
+footer{padding:0 0 46px;text-align:center;color:var(--ink-soft);font-size:11.5px}
+footer b{color:var(--sage-dark)}
+
+@media (min-width:720px){
+  .toolbar .wrap{flex-direction:row;align-items:center}
+  .regions{flex:0 0 auto}
+  .search{max-width:280px}
+  .items{grid-template-columns:repeat(4,1fr)}
+  .thumb{height:150px}
+  .thumb img{max-height:136px}
+  .sheet .panel{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(880px,92vw);border-radius:24px;max-height:86vh;animation:pop .22s ease}
+  @keyframes pop{from{transform:translate(-50%,-48%) scale(.98);opacity:.5}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+  .sheet .grab{display:none}
+}
+@media (max-device-width:420px){
+  .stats{gap:8px}
+  .stat{padding:8px 13px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><i></i> 나는 콜렉터 · 냉장고 자석 수집</div>
+    <h1>세계 여행 자석 지도</h1>
+    <p>여행지에서 하나씩 모아 온 냉장고 자석들. 지도의 도시를 눌러 그곳에서 만난 자석을 꺼내 보세요.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="regions" id="regions"></div>
+    <div class="countries" id="countryRow"></div>
+    <div class="row">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="도시·자석 이름 검색" autocomplete="off">
+      </div>
+      <div class="seg" id="viewSeg">
+        <button data-view="map" class="on">지도</button>
+        <button data-view="gallery">갤러리</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="mapsec" id="mapsec">
+    <div class="wrap">
+      <div class="mapcard">
+        <div id="map"></div>
+        <div class="mapnote">핀을 누르면 그 도시의 자석이 열립니다 · 숫자는 자석 수</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="wrap">
+      <div class="sectionhead">
+        <h2 id="listTitle">도시별 컬렉션</h2>
+        <div class="sub" id="listSub"></div>
+      </div>
+      <div class="citygrid" id="citygrid"></div>
+      <div class="emptymsg" id="empty" style="display:none">조건에 맞는 자석이 없어요.</div>
+
+      <div class="about">
+        <p>이 페이지는 <b>나는 콜렉터</b>의 개인 자석 컬렉션 기록입니다. 사진은 냉장고에 붙은 자석을 하나씩 잘라 담았고, 위치는 자석에 적힌 도시를 기준으로 표시했습니다.</p>
+        <a class="btn" href="https://disiz4u82.github.io/" target="_blank" rel="noopener">채널 링크 허브 →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><b>나는 콜렉터</b> · 세계 여행 자석 지도 · 개인 소장 기록</footer>
+
+<div class="sheet" id="sheet">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="head">
+      <div>
+        <h2 id="sheetTitle"></h2>
+        <div class="meta" id="sheetMeta"></div>
+      </div>
+      <button class="close" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="items" id="sheetItems"></div>
+  </div>
+</div>
+
+<div class="lb" id="lb">
+  <button class="x" id="lbClose" aria-label="닫기">✕</button>
+  <img id="lbImg" alt="">
+  <div class="cap"><b id="lbTitle"></b><span id="lbSub"></span></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const REGIONS=[
+  {id:'all',name:'전체'},
+  {id:'east-asia',name:'한국·동아시아'},
+  {id:'southeast-asia',name:'동남아'},
+  {id:'europe',name:'유럽'},
+  {id:'oceania',name:'중동·미국·오세아니아'}
+];
+const REGION_NAME={all:'전체','east-asia':'한국·동아시아','southeast-asia':'동남아','europe':'유럽',oceania:'중동·미국·오세아니아',etc:'기타'};
+let DATA={cities:[],items:[],countries:[]};
+let state={region:'all',country:'all',q:'',view:'map'};
+
+const itemsByCity={};
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+  DATA=d;
+  d.items.forEach(it=>{(itemsByCity[it.city]=itemsByCity[it.city]||[]).push(it)});
+  document.getElementById('stats').innerHTML=
+    `<div class="stat"><b>${d.countries.filter(c=>c!=='기타').length}</b><span>개국</span></div>`+
+    `<div class="stat"><b>${d.cities.length}</b><span>개 도시</span></div>`+
+    `<div class="stat"><b>${d.items.length}</b><span>개 자석</span></div>`;
+  buildRegionUI(); buildMap(); render();
+});
+
+/* ---------- UI ---------- */
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function buildRegionUI(){
+  const r=document.getElementById('regions'); r.innerHTML='';
+  REGIONS.forEach(x=>{
+    const b=el('button','chip'+(state.region===x.id?' on':''),x.name);
+    b.onclick=()=>{state.region=x.id;state.country='all';buildRegionUI();render();};
+    r.appendChild(b);
+  });
+  const row=document.getElementById('countryRow'); row.innerHTML='';
+  const list=['all',...DATA.countries];
+  const present=DATA.cities.filter(c=>state.region==='all'||c.region===state.region).map(c=>c.country);
+  list.forEach(c=>{
+    if(c!=='all'&&!present.includes(c))return;
+    const b=el('button','cchip'+(state.country===c?' on':''),c==='all'?'모든 국가':c);
+    b.onclick=()=>{state.country=c;buildRegionUI();render();};
+    row.appendChild(b);
+  });
+}
+const q=document.getElementById('q');
+q.addEventListener('input',$=>{state.q=$.target.value.trim().toLowerCase();render();});
+document.getElementById('viewSeg').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  state.view=b.dataset.view;
+  [...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));
+  document.getElementById('mapsec').style.display=state.view==='map'?'':'none';
+  document.getElementById('listTitle').textContent=state.view==='map'?'도시별 컬렉션':'갤러리';
+  render();
+});
+
+function matchItem(it){
+  if(state.country!=='all'&&it.country!==state.country)return false;
+  if(state.region!=='all'&&it.region!==state.region)return false;
+  if(!state.q)return true;
+  return (it.title+' '+it.label+' '+it.city+' '+it.country).toLowerCase().includes(state.q);
+}
+function visibleCities(){
+  return DATA.cities.filter(c=>{
+    if(state.country!=='all'&&c.country!==state.country)return false;
+    if(state.region!=='all'&&c.region!==state.region)return false;
+    if(!state.q)return true;
+    const nameHit=(c.name+' '+c.en+' '+c.country).toLowerCase().includes(state.q);
+    return nameHit||(itemsByCity[c.id]||[]).some(matchItem);
+  });
+}
+
+/* ---------- map ---------- */
+let map,markers={};
+function buildMap(){
+  map=L.map('map',{scrollWheelZoom:true,zoomControl:true,worldCopyJump:true,minZoom:2,maxZoom:9}).setView([26,60],2);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
+    attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:19
+  }).addTo(map);
+  DATA.cities.filter(c=>c.lat!=null).forEach(c=>{
+    const n=c.count;
+    const html=`<div class="pinwrap"><div class="pin${n>1?' multi':''}"><span>${n}</span></div></div>`;
+    const icon=L.divIcon({html,className:'',iconSize:[34,34],iconAnchor:[17,34]});
+    const m=L.marker([c.lat,c.lng],{icon,title:c.name}).addTo(map);
+    m.on('click',()=>openSheet(c));
+    markers[c.id]={m,c};
+  });
+}
+function updateMap(cities){
+  const ids=new Set(cities.map(c=>c.id));
+  Object.entries(markers).forEach(([id,o])=>{
+    const on=ids.has(id);
+    const node=o.m.getElement();
+    if(node){node.style.display=on?'':'none';}
+  });
+}
+
+/* ---------- render ---------- */
+function render(){
+  const cities=visibleCities();
+  updateMap(cities);
+  document.getElementById('listSub').textContent=`${cities.length}개 도시 · ${cities.reduce((s,c)=>s+c.count,0)}개 자석`;
+  const grid=document.getElementById('citygrid'); grid.innerHTML='';
+  const sorted=[...cities].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'ko'));
+  sorted.forEach(c=>{
+    const card=el('div','citycard');
+    const its=(itemsByCity[c.id]||[]);
+    card.innerHTML=`<div class="top"><div><h3>${c.name}</h3><div class="en">${c.en}</div><div class="country">${c.country}</div></div><span class="badge">${c.count}</span></div>`;
+    const strip=el('div','strip');
+    its.slice(0,3).forEach(it=>{
+      const img=new Image(); img.src=it.img; img.alt=it.title; img.loading='lazy';
+      if(it.bound) img.className='photo';
+      strip.appendChild(img);
+    });
+    if(its.length>3) strip.appendChild(el('div','more',`+${its.length-3}`));
+    card.appendChild(strip);
+    card.onclick=()=>openSheet(c);
+    grid.appendChild(card);
+  });
+  document.getElementById('empty').style.display=sorted.length?'none':'block';
+}
+
+/* ---------- sheet ---------- */
+function openSheet(c){
+  const items=(itemsByCity[c.id]||[]).filter(matchItem);
+  const list=items.length?items:(itemsByCity[c.id]||[]);
+  document.getElementById('sheetTitle').textContent=c.name;
+  document.getElementById('sheetMeta').textContent=`${c.country} · 자석 ${list.length}개${c.lat==null?' · 위치 미상':''}`;
+  const box=document.getElementById('sheetItems'); box.innerHTML='';
+  list.forEach(it=>{
+    const d=el('div','item');
+    d.innerHTML=`<div class="thumb"><img loading="lazy" src="${it.img}" alt="${it.title}" class="${it.bound?'bound':''}"></div><b>${it.title}</b><small>${it.label}</small>`;
+    d.onclick=()=>openLb(it,c);
+    box.appendChild(d);
+  });
+  document.getElementById('sheet').classList.add('open');
+  document.body.classList.add('locked');
+}
+function closeSheet(){
+  document.getElementById('sheet').classList.remove('open');
+  if(!document.getElementById('lb').classList.contains('open'))document.body.classList.remove('locked');
+}
+document.getElementById('sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeSheet()}});
+
+function openLb(it,c){
+  document.getElementById('lbImg').src=it.img;
+  document.getElementById('lbImg').alt=it.title;
+  document.getElementById('lbTitle').textContent=it.title;
+  document.getElementById('lbSub').textContent=`${c.name} · ${c.country} · ${it.label}`;
+  document.getElementById('lb').classList.add('open');
+  document.body.classList.add('locked');
+}
+function closeLb(){
+  document.getElementById('lb').classList.remove('open');
+  if(!document.getElementById('sheet').classList.contains('open'))document.body.classList.remove('locked');
+}
+document.getElementById('lbClose').onclick=closeLb;
+document.getElementById('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+</script>
+</body>
+</html>
